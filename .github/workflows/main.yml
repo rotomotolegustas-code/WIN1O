@@ -1,0 +1,20 @@
+name: WIN10
+
+on: [workflow_dispatch] # Permite ejecutarlo manualmente
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v3
+
+      - name: Instalar paquetes
+        run: |
+          sudo apt update
+          sudo apt install -y git curl vim
+
+      - name: Ejecutar comandos
+        run: |
+          echo "Hola, estoy en una máquina virtual Ubuntu en GitHub Actions"
+          uname -a
